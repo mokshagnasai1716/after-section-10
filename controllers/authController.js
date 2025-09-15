@@ -45,9 +45,15 @@ exports.signup = catchAsync(async (req, res, next) => {
   });
 
   const url = `${req.protocol}://${req.get('host')}/me`;
-  //console.log(url);
-  await new Email(newUser, url).sendWelcome();
 
+  try {
+    await new Email(newUser, url).sendWelcome();
+  } catch (err) {
+    console.error('Email sending failed:', err.message);
+    // Optionally, you could set a warning message for the client
+  }
+
+  // Always send token regardless of email success
   createSendToken(newUser, 201, res);
 });
 
