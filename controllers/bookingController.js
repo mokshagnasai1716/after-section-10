@@ -41,7 +41,7 @@ exports.getCheckoutSession = catchAsync(async (req, res, next) => {
     ]
   });
 
-  console.log('Stripe Session created:', session.id);
+  //console.log('Stripe Session created:', session.id);
 
   // 3) Send session to client
   res.status(200).json({

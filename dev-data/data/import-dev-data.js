@@ -30,9 +30,9 @@ const importData = async () => {
     await Tour.create(tours);
     await User.create(users, { validateBeforeSave: false });
     await Review.create(reviews, { validateBeforeSave: false });
-    console.log('Data successfully loaded!');
+    //console.log('Data successfully loaded!');
   } catch (err) {
-    console.log(err);
+    //console.log(err);
   }
   process.exit();
 };
@@ -43,9 +43,9 @@ const deleteData = async () => {
     await Tour.deleteMany();
     await User.deleteMany();
     await Review.deleteMany();
-    console.log('Data successfully deleted!');
+    //console.log('Data successfully deleted!');
   } catch (err) {
-    console.log(err);
+    //console.log(err);
   }
   process.exit();
 };
